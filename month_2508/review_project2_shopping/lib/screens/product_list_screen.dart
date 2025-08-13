@@ -1,6 +1,10 @@
 // 상품 목록 화면
 import 'package:flutter/material.dart';
+import 'package:review_project2_shopping/models/cart_provider.dart';
 import 'package:review_project2_shopping/models/product.dart';
+import 'package:provider/provider.dart';
+import 'package:review_project2_shopping/models/cartItem.dart';
+import 'package:review_project2_shopping/screens/product_content_screen.dart';
 
 class ProductListScreen extends StatefulWidget {
   const ProductListScreen({Key? key}) : super(key: key);
@@ -196,7 +200,27 @@ class _ProductListScreenState extends State<ProductListScreen> {
   Widget build(BuildContext context) {
     _debugFlow('build 호출됨');
     return Scaffold(
-      appBar: AppBar(title: const Text('상품 목록')),
+      appBar: AppBar(
+        title: const Text('상품 목록'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Consumer<CartProvider>(
+              builder: (context, cart, child) {
+                return Badge(
+                  label: Text("${cart.itemCount}"),
+                  child: IconButton(
+                    icon: const Icon(Icons.shopping_cart),
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/cart');
+                    },
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
@@ -319,7 +343,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
     Navigator.pushNamed(
       context,
       '/productContent',
-      arguments: {'products': products[index], 'index': index},
+      arguments: {'products': products, 'index': index},
     );
   }
 }
