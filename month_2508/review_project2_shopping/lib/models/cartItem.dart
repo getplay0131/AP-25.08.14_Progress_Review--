@@ -33,4 +33,25 @@ class CartItem {
       quantity -= 1;
     }
   }
+
+  // --- JSON 변환 메서드 ---
+  Map<String, dynamic> toJson() => {
+    'productId': productId,
+    'productName': productName,
+    'price': price,
+    'quantity': quantity,
+    'imageUrl': imageUrl,
+    'description': description,
+    'categoryType': categoryType.index,
+  };
+
+  factory CartItem.fromJson(Map<String, dynamic> json) => CartItem(
+    productId: json['productId'],
+    productName: json['productName'],
+    price: json['price'],
+    quantity: json['quantity'],
+    imageUrl: json['imageUrl'],
+    description: json['description'],
+    categoryType: category.values[json['categoryType']],
+  );
 }
